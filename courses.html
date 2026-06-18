@@ -277,7 +277,7 @@
 
   <footer>
     <div class="container">
-      <div class="footer__bottom">© 2025 EDU Platform. All rights reserved.</div>
+      <div class="footer__bottom">© 2026 EDU Platform. All rights reserved.</div>
     </div>
   </footer>
 
@@ -306,29 +306,30 @@
     })();
     function logout() { localStorage.removeItem('currentUser'); window.location.reload(); }
 
-    // Filter tabs
+    // Filter tabs + Search (combined so they work together)
     const tabs  = document.querySelectorAll('.filter-tab');
     const cards = document.querySelectorAll('.course-card');
+
+    function applyFilters() {
+      const activeFilter = document.querySelector('.filter-tab.active').dataset.filter;
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      cards.forEach(c => {
+        const matchFilter = activeFilter === 'all' || c.dataset.category.includes(activeFilter);
+        const text = c.querySelector('h4').textContent.toLowerCase() + ' ' + c.querySelector('p').textContent.toLowerCase();
+        const matchSearch = q === '' || text.includes(q);
+        c.style.display = (matchFilter && matchSearch) ? '' : 'none';
+      });
+    }
+
     tabs.forEach(tab => {
       tab.addEventListener('click', () => {
         tabs.forEach(t => t.classList.remove('active'));
         tab.classList.add('active');
-        const f = tab.dataset.filter;
-        cards.forEach(c => {
-          const show = f === 'all' || c.dataset.category.includes(f);
-          c.style.display = show ? 'block' : 'none';
-        });
+        applyFilters();
       });
     });
 
-    // Search
-    document.getElementById('searchInput').addEventListener('input', function() {
-      const q = this.value.toLowerCase();
-      cards.forEach(c => {
-        const text = c.querySelector('h4').textContent.toLowerCase() + c.querySelector('p').textContent.toLowerCase();
-        c.style.display = text.includes(q) ? 'block' : 'none';
-      });
-    });
+    document.getElementById('searchInput').addEventListener('input', applyFilters);
   </script>
 </body>
 </html>
