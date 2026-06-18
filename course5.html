@@ -480,15 +480,20 @@
     /* ─── RESPONSIVE ─── */
     @media (max-width:1024px) {
       .hero-inner { grid-template-columns:1fr; }
-      .hero-card  { max-width:480px; }
+      .hero-card  { max-width:480px; margin: 0 auto; }
     }
     @media (max-width:768px) {
+      .course-hero { padding: 6rem 0 3rem; }
       .nav__links { display:none; flex-direction:column; position:fixed; top:0; right:0; bottom:0; width:280px; background:rgba(13,20,37,0.98); backdrop-filter:blur(30px); padding:6rem 2rem 2rem; border-left:1px solid var(--border); }
       .nav__links.open { display:flex; }
       .nav__toggle { display:block; }
       .instructor-card { flex-direction:column; }
       .materials-grid { grid-template-columns:1fr; }
       .footer__inner { grid-template-columns:1fr; gap:2rem; }
+    }
+    @media (max-width:480px) {
+      .course-hero { padding: 5rem 0 2.5rem; }
+      .hero-card { max-width: 100%; }
     }
   </style>
 </head>
@@ -703,7 +708,7 @@
         </div>
       </div>
       <div class="footer__bottom">
-        <p>© 2025 EDU Platform. All rights reserved. Built with passion for learners everywhere.</p>
+        <p>© 2026 EDU Platform. All rights reserved. Built with passion for learners everywhere.</p>
       </div>
     </div>
   </footer>
